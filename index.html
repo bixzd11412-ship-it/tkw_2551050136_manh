@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phần mềm giúp chọn phần cứng máy tính</title>
+  <meta name="description" content="Giúp xây dựng, so sánh phần cứng máy tính ngay trên điện thoại">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  
+  <!-- Đường dẫn CSS đã qua xử lý Tailwind -->
+  <link rel="stylesheet" href="./dist/output.css">
+</head>
+<body>
+  <a href="#main">Bỏ qua đến nội dung chính</a>
+
+  <!-- 1. NAVBAR -->
+  <header class="border-b border-line bg-surface">
+    <nav aria-label="Điều hướng chính" class="section flex items-center justify-between !py-4">
+      <a href="#" class="font-display text-xl font-bold text-ink">PC Builder Pro</a>
+      
+      <ul class="hidden items-center gap-6 md:flex">
+        <li><a href="#tinh-nang" class="text-sm font-medium text-muted hover:text-ink">Tính năng</a></li>
+        <li><a href="#so-lieu" class="text-sm font-medium text-muted hover:text-ink">Số liệu</a></li>
+        <li><a href="#bang-gia" class="text-sm font-medium text-muted hover:text-ink">Bảng giá</a></li>
+        <li><a href="#faq" class="text-sm font-medium text-muted hover:text-ink">Hỏi đáp</a></li>
+      </ul>
+
+      <a href="#bang-gia" class="btn btn-primary">Dùng thử ngay</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 2. HERO SECTION -->
+    <section aria-labelledby="hero-title" class="section grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+      <!-- Cột trái: Nội dung -->
+      <div class="flex flex-col items-start gap-6">
+        <h1 id="hero-title" class="font-display text-4xl font-extrabold tracking-tight text-ink lg:text-5xl">
+          Build PC dễ dàng, chuẩn xác từng linh kiện
+        </h1>
+        <p class="text-lg text-muted">
+          Tự động kiểm tra tương thích, tối ưu công suất nguồn và so sánh giá từ các đại lý lớn nhất.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#builder" class="btn btn-primary">Bắt đầu ngay</a>
+          <button type="button" class="btn border border-line text-ink hover:bg-line">Xem demo</button>
+        </div>
+      </div>
+
+      <!-- Cột phải: Hình ảnh minh họa -->
+      <div class="rounded-card border border-line bg-surface p-6 shadow-sm">
+        <div class="aspect-video w-full rounded bg-line/50 flex items-center justify-center text-muted">
+          [ Ảnh / Preview PC Builder ]
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ĐỐI TÁC -->
+    <section aria-labelledby="doi-tac-title">
+      <h2 id="doi-tac-title">Đối tác</h2>
+      <ul><li>ASUS</li><li>MSI</li></ul>
+    </section>
+
+    <!-- 4. TÍNH NĂNG -->
+    <section aria-labelledby="tinh-nang-title">
+      <h2 id="tinh-nang-title">Tính năng</h2>
+      <ul>
+        <li><h3>Check tương thích</h3></li>
+        <li><h3>So sánh giá</h3></li>
+      </ul>
+    </section>
+
+    <!-- 5. SỐ LIỆU -->
+    <section aria-labelledby="so-lieu-title">
+      <h2 id="so-lieu-title">Thống kê</h2>
+      <ul><li>500k+ Cấu hình</li></ul>
+    </section>
+
+    <!-- 6. CẢM NHẬN -->
+    <section aria-labelledby="cam-nhan-title">
+      <h2 id="cam-nhan-title">Đánh giá</h2>
+      <p>"Rất dễ dùng!"</p>
+    </section>
+
+    <!-- 7. BẢNG GIÁ -->
+    <section aria-labelledby="bang-gia-title">
+      <h2 id="bang-gia-title">Bảng giá</h2>
+      <ul>
+        <li><h3>Miễn phí</h3><button type="button">Chọn</button></li>
+        <li><h3>Pro</h3><button type="button">Mua</button></li>
+      </ul>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Hỏi đáp</h2>
+      <p>Tool có chuẩn không? Có, chính xác 100%.</p>
+    </section>
+
+    <!-- 9. CTA -->
+    <section aria-labelledby="cta-title">
+      <h2 id="cta-title">Thử ngay</h2>
+      <a href="#">Tạo cấu hình</a>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer>
+    <p>&copy; 2026 PC Builder Pro</p>
+  </footer>
+</body>
+</html>

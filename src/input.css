@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-600: #F26522;
+  --color-ink: #1A202C;
+  --color-muted: #718096;
+  --color-surface: #FFFFFF;
+  --color-line: #E2E8F0;
+
+  --font-display: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  
+  --radius-card: 0.875rem;
+}
+
+
+.section { 
+  @apply mx-auto w-full max-w-6xl px-5 py-20 lg:py-28; 
+}
+
+/* Base Button */
+.btn { 
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors; 
+}
+
+/* Primary Button */
+.btn-primary { 
+  @apply bg-[var(--color-brand-600)] text-white hover:opacity-90; 
+}
