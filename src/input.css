@@ -27,3 +27,8 @@
 .btn-primary { 
   @apply bg-[var(--color-brand-600)] text-white hover:opacity-90; 
 }
+
+
+.feature-name{
+  @apply mt-5 text-lg font-semibold;
+}
