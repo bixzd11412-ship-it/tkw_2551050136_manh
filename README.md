@@ -33,3 +33,4 @@ Figma : tailwindcss
 9999px: rounded-full
 
 1rem=16px
+...
