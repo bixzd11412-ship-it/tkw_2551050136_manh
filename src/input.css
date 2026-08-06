@@ -1,34 +1,63 @@
 @import "tailwindcss";
 
 @theme {
+  /* Brand Colors */
+  --color-brand-50: #FFF5F0;
   --color-brand-600: #F26522;
+  
+  /* Neutral Colors */
   --color-ink: #1A202C;
   --color-muted: #718096;
   --color-surface: #FFFFFF;
+  --color-surface-alt: #F7FAFC;
   --color-line: #E2E8F0;
 
+  /* Typography */
   --font-display: "Be Vietnam Pro", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
   
+  /* Border Radius */
   --radius-card: 0.875rem;
 }
 
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
 
+body {
+  font-family: var(--font-body);
+}
+
+/* Hide default marker for <details>/<summary> */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Base Component Classes */
 .section { 
   @apply mx-auto w-full max-w-6xl px-5 py-20 lg:py-28; 
 }
 
-/* Base Button */
+/* Buttons */
 .btn { 
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors; 
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer; 
 }
 
-/* Primary Button */
 .btn-primary { 
-  @apply bg-[var(--color-brand-600)] text-white hover:opacity-90; 
+  @apply bg-brand-600 text-white hover:opacity-90; 
 }
 
+/* Typography & Layout Helpers */
+.feature-name {
+  @apply mt-4 text-lg font-bold text-ink;
+}
 
-.feature-name{
-  @apply mt-5 text-lg font-semibold;
+.eyebrow {
+  @apply text-sm font-semibold uppercase tracking-wider text-brand-600;
+}
+
+/* Badges */
+.badge {
+  @apply inline-flex items-center rounded-md px-2.5 py-1 text-xs font-semibold;
 }
