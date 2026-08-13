@@ -34,3 +34,9 @@ Figma : tailwindcss
 
 1rem=16px
 ...
+Các breakpoints:
+sm (Các thiết bị màn hình nhỏ / điện thoại xoay ngang): 640px
+md (Các thiết bị máy tính bảng): 768px
+lg (Màn hình máy tính xách tay): 1024px
+xl (Các màn hình máy tính lớn): 1280px
+2xl (Màn hình độ phân giải cực lớn): 1536px
