@@ -1,0 +1,26 @@
+{
+  "name": "tkw_2551050136_manh",
+  "version": "1.0.0",
+  "description": "Chủ đề: Chọn linh kiện máy tính Sản phẩm: Trang web giúp xây dựng cấu hình máy tính",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bixzd11412-ship-it/tkw_2551050136_manh.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/bixzd11412-ship-it/tkw_2551050136_manh/issues"
+  },
+  "homepage": "https://github.com/bixzd11412-ship-it/tkw_2551050136_manh#readme",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}
