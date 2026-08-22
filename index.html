@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Builder Pro - Phần mềm giúp chọn phần cứng máy tính</title>
+  <meta name="description" content="Giúp xây dựng, so sánh phần cứng máy tính chuẩn xác và tối ưu chi phí">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./dist/output.css">
+
+  <!-- Script khôi phục Dark Mode đồng bộ chống nháy trắng (FOUC) -->
+  <script>
+    (function(){
+      const saved = localStorage.getItem("theme");
+      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+    })();
+  </script>
+</head>
+<body class="bg-surface text-ink antialiased">
+  <!-- Sentinel Element phục vụ IntersectionObserver cho Header -->
+  <div id="nav-sentinel"></div>
+
+  <a href="#main" class="sr-only focus:not-sr-only">Bỏ qua đến nội dung chính</a>
+
+  <!-- 1. NAVBAR -->
+  <header id="header" class="border-b border-line bg-surface sticky top-0 z-40 transition-shadow duration-200">
+    <nav aria-label="Điều hướng chính" class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <!-- Logo Thương Hiệu -->
+      <a href="index.html" class="flex items-center gap-2.5 font-display text-xl font-bold text-ink transition-opacity hover:opacity-90">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm">
+          <svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M3 9h2m-2 6h2m14-6h2m-2 6h2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+        </span>
+        <span>PC Builder <span class="text-brand-600">Pro</span></span>
+      </a>
+      
+      <!-- Desktop Navigation Menu -->
+      <ul class="hidden items-center gap-6 md:flex">
+        <li><a href="#tinh-nang" class="text-sm font-medium text-muted hover:text-ink">Tính năng</a></li>
+        <li><a href="#cach-hoat-dong" class="text-sm font-medium text-muted hover:text-ink">Cách hoạt động</a></li>
+        <li><a href="#bo-suu-tap" class="text-sm font-medium text-muted hover:text-ink">Mẫu PC</a></li>
+        <li><a href="about.html" class="text-sm font-medium text-muted hover:text-ink">Giới thiệu</a></li>
+        <li><a href="pricing.html" class="text-sm font-medium text-muted hover:text-ink">Bảng giá</a></li>
+        <li><a href="contact.html" class="text-sm font-medium text-muted hover:text-ink">Liên hệ</a></li>
+        <li><a href="#faq" class="text-sm font-medium text-muted hover:text-ink">Hỏi đáp</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <!-- Nút Chuyển Đổi Dark Mode (Sạch 100% class dark:) -->
+        <button id="theme-toggle" type="button" class="rounded-lg p-2 text-muted hover:bg-surface-alt hover:text-ink focus:outline-none" aria-label="Chuyển đổi chế độ sáng/tối">
+          <svg class="theme-icon-sun h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="theme-icon-moon h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="pricing.html" class="btn btn-primary">Dùng thử ngay</a>
+        
+        <!-- Nút Mở Menu Mobile -->
+        <button id="open-menu-btn" type="button" class="rounded-lg p-2 text-muted hover:bg-surface-alt md:hidden" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm md:hidden">
+    <div class="fixed right-0 top-0 h-full w-4/5 max-w-xs bg-surface p-6 shadow-xl flex flex-col justify-between">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b border-line pb-4">
+          <span class="font-display font-bold text-ink">Danh mục Menu</span>
+          <button id="close-menu-btn" type="button" class="p-1 text-muted hover:text-ink" aria-label="Đóng menu">
+            ✕
+          </button>
+        </div>
+        <ul class="flex flex-col gap-4 font-medium text-ink">
+          <li><a href="#tinh-nang" class="mobile-link block py-1 hover:text-brand-600">Tính năng</a></li>
+          <li><a href="#cach-hoat-dong" class="mobile-link block py-1 hover:text-brand-600">Cách hoạt động</a></li>
+          <li><a href="#bo-suu-tap" class="mobile-link block py-1 hover:text-brand-600">Mẫu PC</a></li>
+          <li><a href="about.html" class="mobile-link block py-1 hover:text-brand-600">Giới thiệu</a></li>
+          <li><a href="pricing.html" class="mobile-link block py-1 hover:text-brand-600">Bảng giá</a></li>
+          <li><a href="contact.html" class="mobile-link block py-1 hover:text-brand-600">Liên hệ</a></li>
+          <li><a href="#faq" class="mobile-link block py-1 hover:text-brand-600">Hỏi đáp</a></li>
+        </ul>
+      </div>
+      <a href="pricing.html" class="btn btn-primary w-full text-center">Dùng thử ngay</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- 2. HERO SECTION -->
+    <section aria-labelledby="hero-title" class="section grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+      <div class="flex flex-col items-start gap-6" data-reveal>
+        <h1 id="hero-title" class="font-display text-4xl font-extrabold tracking-tight text-ink lg:text-5xl">
+          Build PC dễ dàng, chuẩn xác từng linh kiện
+        </h1>
+        <p class="text-lg text-muted">
+          Tự động kiểm tra tương thích, tối ưu công suất nguồn và so sánh giá từ các đại lý lớn nhất.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="pricing.html" class="btn btn-primary">Bắt đầu ngay</a>
+          <button type="button" class="btn border border-line text-ink hover:bg-surface-alt">Xem demo</button>
+        </div>
+      </div>
+
+      <!-- Slideshow Hero Image -->
+      <div class="rounded-card p-3 shadow-md" data-reveal>
+        <div class="hero-img rounded-lg relative w-full aspect-video overflow-hidden">
+          <img src="./src/asset/images/pc_3.jpg" alt="Cấu hình PC White Display" class="absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-800 active" />
+          <img src="./src/asset/images/pc.jpg" alt="Cấu hình PC Panoramic White" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-800" />
+          <img src="./src/asset/images/pc_2.jpg" alt="Cấu hình PC Cyberpunk RGB" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-800" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ĐỐI TÁC -->
+    <section aria-labelledby="doi-tac-title" class="border-y border-line bg-surface-alt py-12">
+      <div class="mx-auto max-w-6xl px-5 flex flex-col items-center gap-8">
+        <h2 id="doi-tac-title" class="text-center text-sm font-medium text-muted">Đối tác tương thích trực tiếp</h2>
+        
+        <ul class="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+          <li><img src="https://cdn.simpleicons.org/asus/1A202C" alt="ASUS" class="h-7 w-auto opacity-70 transition-all hover:scale-105 hover:opacity-100" /></li>
+          <li><img src="https://cdn.simpleicons.org/msi/1A202C" alt="MSI" class="h-7 w-auto opacity-70 transition-all hover:scale-105 hover:opacity-100" /></li>
+          <li><img src="https://cdn.simpleicons.org/corsair/1A202C" alt="CORSAIR" class="h-7 w-auto opacity-70 transition-all hover:scale-105 hover:opacity-100" /></li>
+          <li><img src="https://cdn.simpleicons.org/intel/1A202C" alt="INTEL" class="h-7 w-auto opacity-70 transition-all hover:scale-105 hover:opacity-100" /></li>
+          <li><img src="https://cdn.simpleicons.org/nvidia/1A202C" alt="NVIDIA" class="h-7 w-auto opacity-70 transition-all hover:scale-105 hover:opacity-100" /></li>
+          <li><img src="https://cdn.simpleicons.org/amd/1A202C" alt="AMD" class="h-7 w-auto opacity-70 transition-all hover:scale-105 hover:opacity-100" /></li>
+          <li><img src="https://cdn.simpleicons.org/nzxt/1A202C" alt="NZXT" class="h-7 w-auto opacity-70 transition-all hover:scale-105 hover:opacity-100" /></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. TÍNH NĂNG -->
+    <section id="tinh-nang" aria-labelledby="tinh-nang-title" class="section flex flex-col gap-14">
+      <div class="max-w-2xl flex flex-col gap-2" data-reveal>
+        <p class="eyebrow">Tính năng nổi bật</p>
+        <h2 id="tinh-nang-title" class="text-3xl font-extrabold text-ink sm:text-4xl">Mọi công cụ bạn cần để dựng PC</h2>
+      </div>
+
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li class="rounded-card p-6 flex flex-col gap-3" data-reveal>
+          <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600">
+            <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <h3 class="feature-name">Check tương thích</h3>
+          <p class="text-sm text-muted">Tự động kiểm tra độ tương thích giữa các linh kiện phần cứng, đảm bảo hệ thống hoạt động ổn định.</p>
+        </li>
+        <li class="rounded-card p-6 flex flex-col gap-3" data-reveal>
+          <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600">
+            <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          <h3 class="feature-name">So sánh giá</h3>
+          <p class="text-sm text-muted">So sánh giá bán linh kiện realtime từ nhiều nhà phân phối uy tín, giúp bạn tối ưu chi phí mua sắm.</p>
+        </li>
+        <li class="rounded-card p-6 flex flex-col gap-3" data-reveal>
+          <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600">
+            <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </span>
+          <h3 class="feature-name">Gợi ý cấu hình</h3>
+          <p class="text-sm text-muted">Đề xuất danh sách linh kiện tối ưu nhất theo từng mức ngân sách và nhu cầu sử dụng.</p>
+        </li>
+        <li class="rounded-card p-6 flex flex-col gap-3" data-reveal>
+          <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600">
+            <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </span>
+          <h3 class="feature-name">Lịch sử giá & Thông báo</h3>
+          <p class="text-sm text-muted">Theo dõi biểu đồ biến động giá và nhận thông báo ngay khi linh kiện giảm giá.</p>
+        </li>
+        <li class="rounded-card p-6 flex flex-col gap-3" data-reveal>
+          <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600">
+            <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+          </span>
+          <h3 class="feature-name">Lưu & Chia sẻ</h3>
+          <p class="text-sm text-muted">Lưu lại các cấu hình PC, xuất danh sách mua hàng và chia sẻ liên kết dễ dàng.</p>
+        </li>
+        <li class="rounded-card p-6 flex flex-col gap-3" data-reveal>
+          <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600">
+            <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </span>
+          <h3 class="feature-name">Tính công suất nguồn</h3>
+          <p class="text-sm text-muted">Ước tính tổng điện năng tiêu thụ (Watt) để gợi ý bộ nguồn (PSU) an toàn.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. CÁCH HOẠT ĐỘNG -->
+    <section id="cach-hoat-dong" aria-labelledby="cach-title" class="border-t border-line bg-surface-alt">
+      <div class="section flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-2" data-reveal>
+          <p class="eyebrow">Cách hoạt động</p>
+          <h2 id="cach-title" class="text-3xl font-extrabold text-ink sm:text-4xl">Một dàn PC hoàn chỉnh, 3 bước đơn giản</h2>
+        </div>
+
+        <ol class="grid gap-8 md:grid-cols-3">
+          <li class="rounded-card p-6 flex flex-col gap-2" data-reveal>
+            <span class="font-display text-3xl font-extrabold text-brand-600">01</span>
+            <h3 class="feature-name">Chọn linh kiện mong muốn</h3>
+            <p class="text-sm text-muted">Lựa chọn CPU, VGA, RAM hay Mainboard tùy thích. Hệ thống tự động lọc linh kiện phù hợp.</p>
+          </li>
+          <li class="rounded-card p-6 flex flex-col gap-2" data-reveal>
+            <span class="font-display text-3xl font-extrabold text-brand-600">02</span>
+            <h3 class="feature-name">Kiểm tra & So sánh giá</h3>
+            <p class="text-sm text-muted">Hệ thống quét tương thích, tính tổng công suất nguồn (Watt) và tổng hợp bảng giá tốt nhất.</p>
+          </li>
+          <li class="rounded-card p-6 flex flex-col gap-2" data-reveal>
+            <span class="font-display text-3xl font-extrabold text-brand-600">03</span>
+            <h3 class="feature-name">Lưu & Xuất danh sách</h3>
+            <p class="text-sm text-muted">Tải danh sách chi tiết, chia sẻ liên kết cho bạn bè hoặc gửi trực tiếp cho cửa hàng.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. BỘ SƯU TẬP MẪU PC -->
+    <section id="bo-suu-tap" aria-labelledby="gallery-title" class="border-t border-line">
+      <div class="section flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-2" data-reveal>
+          <p class="eyebrow">Bộ sưu tập</p>
+          <h2 id="gallery-title" class="text-3xl font-extrabold text-ink sm:text-4xl">Các cấu hình PC hoàn thiện tiêu biểu</h2>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-card overflow-hidden shadow-sm transition-transform hover:-translate-y-1" data-reveal>
+            <img src="./src/asset/images/pc_3.jpg" alt="Cấu hình PC White Display Screen Build" class="aspect-[4/3] w-full object-cover" />
+            <div class="p-5 flex flex-col gap-1">
+              <h3 class="font-bold text-ink text-lg">Ultrawide Display Build</h3>
+              <p class="text-sm text-muted">Phong cách White Theme hiện đại trang bị màn hình hiển thị thông số thông minh.</p>
+            </div>
+          </div>
+
+          <div class="rounded-card overflow-hidden shadow-sm transition-transform hover:-translate-y-1" data-reveal>
+            <img src="./src/asset/images/pc.jpg" alt="Cấu hình PC Bể kính trắng sang trọng" class="aspect-[4/3] w-full object-cover" />
+            <div class="p-5 flex flex-col gap-1">
+              <h3 class="font-bold text-ink text-lg">Ultimate Gaming Build</h3>
+              <p class="text-sm text-muted">Thiết kế ấn tượng, hệ thống tản nhiệt nước AIO hiện đại và LED RGB đồng bộ.</p>
+            </div>
+          </div>
+
+          <div class="rounded-card overflow-hidden shadow-sm transition-transform hover:-translate-y-1" data-reveal>
+            <img src="./src/asset/images/pc_2.jpg" alt="Cấu hình PC Gaming RGB Đen" class="aspect-[4/3] w-full object-cover" />
+            <div class="p-5 flex flex-col gap-1">
+              <h3 class="font-bold text-ink text-lg">Cyberpunk RGB Dark Edition</h3>
+              <p class="text-sm text-muted">Tối ưu hiệu năng tản nhiệt khí và cáp phát quang hiệu ứng ánh sáng rực rỡ.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SỐ LIỆU -->
+    <section id="so-lieu" aria-labelledby="so-lieu-title" class="border-t border-line bg-surface-alt">
+      <div class="section">
+        <h2 id="so-lieu-title" class="sr-only">Thống kê</h2>
+        <dl class="grid grid-cols-1 gap-8 divide-y divide-line text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0" data-reveal>
+          <div class="flex flex-col gap-2 pt-4 sm:pt-0">
+            <dt class="order-2 text-sm text-muted">Cấu hình đã khởi tạo</dt>
+            <dd class="font-display text-4xl font-extrabold text-brand-600">500,000+</dd>
+          </div>
+          <div class="flex flex-col gap-2 pt-4 sm:pt-0">
+            <dt class="order-2 text-sm text-muted">Linh kiện trong dữ liệu</dt>
+            <dd class="font-display text-4xl font-extrabold text-brand-600">12,000+</dd>
+          </div>
+          <div class="flex flex-col gap-2 pt-4 sm:pt-0">
+            <dt class="order-2 text-sm text-muted">Đại lý liên kết</dt>
+            <dd class="font-display text-4xl font-extrabold text-brand-600">45+</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 8. CẢM NHẬN SLIDER -->
+    <section id="testimonial-slider" aria-labelledby="cam-nhan-title" class="border-t border-line py-20 bg-surface-alt/40">
+      <div class="mx-auto max-w-3xl px-5 flex flex-col items-center gap-6">
+        <h2 id="cam-nhan-title" class="sr-only">Đánh giá người dùng</h2>
+        
+        <div class="relative rounded-card p-8 md:p-12 shadow-sm text-center w-full">
+          <div class="absolute -top-5 left-1/2 -translate-x-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shadow-md">
+            <svg class="h-5 w-5" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+          </div>
+
+          <div class="slider-viewport w-full overflow-hidden">
+            <div class="slider-track flex transition-transform duration-500 ease-out">
+              
+              <!-- Slide 1 -->
+              <figure class="slide flex flex-col items-center gap-6 shrink-0 w-full">
+                <blockquote class="font-display text-lg font-medium text-ink md:text-xl leading-relaxed max-w-2xl">
+                  "Trước đây tôi mất hàng giờ tra cứu socket và tính công suất nguồn trên Excel. Từ khi dùng PC Builder Pro, mọi thứ diễn ra trong 5 phút và cực kỳ chính xác!"
+                </blockquote>
+                <figcaption class="flex items-center justify-center gap-3 text-sm">
+                  <span class="font-bold text-ink">Hoàng Minh</span>
+                  <span class="h-4 w-px bg-line" aria-hidden="true"></span>
+                  <cite class="not-italic text-muted">Kỹ thuật viên phòng máy, TP.HCM</cite>
+                </figcaption>
+              </figure>
+
+              <!-- Slide 2 -->
+              <figure class="slide flex flex-col items-center gap-6 shrink-0 w-full" inert>
+                <blockquote class="font-display text-lg font-medium text-ink md:text-xl leading-relaxed max-w-2xl">
+                  "Công cụ kiểm tra kích thước VGA và Case cực kỳ hữu ích. Nhờ vậy mà phòng game của tôi nhập linh kiện về lắp ráp hoàn chỉnh mà không lo chật hông case."
+                </blockquote>
+                <figcaption class="flex items-center justify-center gap-3 text-sm">
+                  <span class="font-bold text-ink">Nguyễn Anh</span>
+                  <span class="h-4 w-px bg-line" aria-hidden="true"></span>
+                  <cite class="not-italic text-muted">Chủ chuỗi Cyber Game</cite>
+                </figcaption>
+              </figure>
+
+              <!-- Slide 3 -->
+              <figure class="slide flex flex-col items-center gap-6 shrink-0 w-full" inert>
+                <blockquote class="font-display text-lg font-medium text-ink md:text-xl leading-relaxed max-w-2xl">
+                  "Tính năng so sánh giá giúp đại lý chúng tôi xuất báo giá linh kiện cho khách hàng cực nhanh và minh bạch. Rất khuyến nghị cho dân công nghệ!"
+                </blockquote>
+                <figcaption class="flex items-center justify-center gap-3 text-sm">
+                  <span class="font-bold text-ink">Khoa Võ</span>
+                  <span class="h-4 w-px bg-line" aria-hidden="true"></span>
+                  <cite class="not-italic text-muted">Quản lý Showroom Linh kiện PC</cite>
+                </figcaption>
+              </figure>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-dots flex justify-center items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- 9. BẢNG GIÁ CARDS -->
+    <section id="pricing" aria-labelledby="bang-gia-title" class="border-t border-line bg-surface-alt">
+      <div class="section flex flex-col gap-12">
+        <div class="text-center flex flex-col items-center gap-4" data-reveal>
+          <h2 id="bang-gia-title" class="text-3xl font-extrabold text-ink sm:text-4xl">Chọn gói dịch vụ phù hợp</h2>
+          <p class="text-muted">Sử dụng miễn phí hoặc nâng cấp để mở khóa tính năng nâng cao</p>
+          
+          <div class="flex items-center justify-center gap-4">
+            <span class="text-sm font-medium text-ink select-none">Thanh toán tháng</span>
+            
+            <button 
+              id="pricing-toggle" 
+              type="button" 
+              role="switch" 
+              aria-checked="false" 
+              aria-label="Đổi sang thanh toán theo năm để nhận ưu đãi 20%" 
+              class="relative flex h-7 w-12 items-center rounded-full p-1 bg-line transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-600 aria-checked:bg-brand-600"
+            >
+              <span 
+                class="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-md transition-transform duration-200 ease-in-out"
+                aria-hidden="true"
+              ></span>
+            </button>
+            
+            <span class="text-sm font-medium text-ink select-none">
+              Thanh toán năm <span class="text-xs text-brand-600 font-bold ml-1">(Tiết kiệm 20%)</span>
+            </span>
+          </div>
+        </div>
+
+        <ul class="grid items-stretch gap-6 lg:grid-cols-3">
+          <li class="rounded-card p-6 flex h-full flex-col justify-between gap-6" data-reveal>
+            <div class="flex flex-col gap-4">
+              <h3 class="text-xl font-bold text-ink">Miễn phí</h3>
+              <p class="font-display text-3xl font-extrabold text-ink">
+                <span data-price data-monthly="0" data-yearly="0">0 ₫</span> 
+                <span class="text-sm font-normal text-muted" data-price-period>/ vĩnh viễn</span>
+              </p>
+              <ul class="flex flex-col gap-3 text-sm text-muted">
+                <li>✓ Build tối đa 3 cấu hình</li>
+                <li>✓ Kiểm tra tương thích cơ bản</li>
+              </ul>
+            </div>
+            <a href="#" class="btn border border-line text-ink hover:bg-surface-alt w-full text-center">Dùng miễn phí</a>
+          </li>
+
+          <li class="rounded-card relative flex h-full flex-col justify-between gap-6 p-6 ring-2 ring-brand-600 shadow-sm" data-reveal>
+            <span class="badge absolute -top-3 left-6 bg-brand-600 text-white font-semibold">Được chọn nhiều nhất</span>
+            <div class="flex flex-col gap-4">
+              <h3 class="text-xl font-bold text-ink">Pro Techie</h3>
+              <p class="font-display text-3xl font-extrabold text-brand-600">
+                <span data-price data-monthly="49000" data-yearly="470000">49.000 ₫</span> 
+                <span class="text-sm font-normal text-muted" data-price-period>/ tháng</span>
+              </p>
+              <ul class="flex flex-col gap-3 text-sm text-muted">
+                <li>✓ Không giới hạn cấu hình</li>
+                <li>✓ Tra cứu lịch sử & nhận cảnh báo giảm giá</li>
+                <li>✓ Gợi ý công suất nguồn tối ưu</li>
+              </ul>
+            </div>
+            <a href="pricing.html" class="btn btn-primary w-full text-center">Nâng cấp Pro</a>
+          </li>
+
+          <li class="rounded-card p-6 flex h-full flex-col justify-between gap-6" data-reveal>
+            <div class="flex flex-col gap-4">
+              <h3 class="text-xl font-bold text-ink">Cửa hàng</h3>
+              <p class="font-display text-3xl font-extrabold text-ink">
+                <span data-price data-monthly="199000" data-yearly="1910000">199.000 ₫</span> 
+                <span class="text-sm font-normal text-muted" data-price-period>/ tháng</span>
+              </p>
+              <ul class="flex flex-col gap-3 text-sm text-muted">
+                <li>✓ Nhúng bộ công cụ vào website riêng</li>
+                <li>✓ Nhận lead trực tiếp từ người dùng</li>
+                <li>✓ Hỗ trợ ưu tiên 24/7</li>
+              </ul>
+            </div>
+            <a href="contact.html" class="btn border border-line text-ink hover:bg-surface-alt w-full text-center">Liên hệ tư vấn</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10. FAQ (CHỈNH SỬA ID="FAQ" CHUẨN KẾT NỐI MENU) -->
+    <section id="faq" aria-labelledby="faq-title" class="border-t border-line">
+      <div class="section">
+        <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <div class="flex flex-col gap-4" data-reveal>
+            <h2 id="faq-title" class="text-3xl font-extrabold text-ink sm:text-4xl">Câu hỏi thường gặp</h2>
+            <p class="text-muted">Bạn có thắc mắc khác? Hãy gửi câu hỏi cho bộ phận hỗ trợ của chúng tôi.</p>
+          </div>
+          
+          <div class="flex flex-col gap-4">
+            
+            <div class="faq-item rounded-card p-5" data-reveal>
+              <button type="button" data-faq-trigger aria-expanded="false" class="w-full font-bold text-ink flex justify-between items-center text-left focus:outline-none">
+                <span>Dữ liệu giá và linh kiện có chính xác không?</span>
+                <svg class="h-5 w-5 text-muted transition-transform duration-200" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-content hidden mt-3 text-sm text-muted leading-relaxed">
+                Dữ liệu được cập nhật tự động 15 phút một lần từ các hệ thống đối tác lớn, đảm bảo độ chính xác cực cao.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-card p-5" data-reveal>
+              <button type="button" data-faq-trigger aria-expanded="false" class="w-full font-bold text-ink flex justify-between items-center text-left focus:outline-none">
+                <span>Công cụ có tính toán đúng công suất nguồn không?</span>
+                <svg class="h-5 w-5 text-muted transition-transform duration-200" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-content hidden mt-3 text-sm text-muted leading-relaxed">
+                Chúng tôi sử dụng bảng TDP chính thức từ Intel, AMD và NVIDIA để đưa ra mức công suất khuyến nghị an toàn nhất.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-card p-5" data-reveal>
+              <button type="button" data-faq-trigger aria-expanded="false" class="w-full font-bold text-ink flex justify-between items-center text-left focus:outline-none">
+                <span>Tôi có thể xuất file báo giá PDF để gửi khách không?</span>
+                <svg class="h-5 w-5 text-muted transition-transform duration-200" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-content hidden mt-3 text-sm text-muted leading-relaxed">
+                Có. Với gói Pro Techie hoặc Cửa hàng, bạn có thể xuất toàn bộ cấu hình đã chọn ra file PDF có bố cục đẹp mắt chuyên nghiệp.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CTA -->
+    <section id="cta" aria-labelledby="cta-title" class="border-t border-line bg-surface-alt">
+      <div class="section flex flex-col items-center gap-8 text-center" data-reveal>
+        <div class="flex flex-col gap-4">
+          <h2 id="cta-title" class="text-3xl font-extrabold text-ink sm:text-4xl">Sẵn sàng build dàn PC tiếp theo?</h2>
+          <p class="text-muted">Bắt đầu miễn phí ngay hôm nay, không cần thẻ tín dụng.</p>
+        </div>
+        <a href="pricing.html" class="btn btn-primary">Tạo cấu hình ngay</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer class="border-t border-line bg-surface py-12">
+    <div class="mx-auto grid max-w-6xl gap-8 px-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="flex flex-col gap-2">
+        <a href="index.html" class="flex items-center gap-2 font-display text-lg font-bold text-ink">
+          <span class="flex h-7 w-7 items-center justify-center rounded-md bg-brand-600 text-white">
+            <svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M3 9h2m-2 6h2m14-6h2m-2 6h2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+            </svg>
+          </span>
+          <span>PC Builder Pro</span>
+        </a>
+        <p class="text-sm text-muted">Nền tảng hỗ trợ lựa chọn phần cứng hàng đầu Việt Nam.</p>
+      </div>
+      <nav aria-labelledby="footer-product" class="flex flex-col gap-4">
+        <h3 id="footer-product" class="text-sm font-bold text-ink">Sản phẩm</h3>
+        <ul class="flex flex-col gap-2 text-sm text-muted">
+          <li><a href="#tinh-nang" class="hover:text-ink">Tính năng</a></li>
+          <li><a href="#bo-suu-tap" class="hover:text-ink">Mẫu PC</a></li>
+          <li><a href="about.html" class="hover:text-ink">Giới thiệu</a></li>
+          <li><a href="pricing.html" class="hover:text-ink">Bảng giá</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-support" class="flex flex-col gap-4">
+        <h3 id="footer-support" class="text-sm font-bold text-ink">Hỗ trợ</h3>
+        <ul class="flex flex-col gap-2 text-sm text-muted">
+          <li><a href="#faq" class="hover:text-ink">Hỏi đáp</a></li>
+          <li><a href="contact.html" class="hover:text-ink">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <div class="flex flex-col gap-4">
+        <h3 class="text-sm font-bold text-ink">Địa chỉ</h3>
+        <p class="text-sm text-muted">Khoa CNTT, Trường Đại học Mở TP.HCM</p>
+      </div>
+    </div>
+    <div class="mx-auto mt-12 max-w-6xl border-t border-line px-5 pt-6 text-center text-xs text-muted">
+      &copy; 2026 PC Builder Pro. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- NÚT LÊN ĐẦU TRANG -->
+  <button id="to-top" type="button" aria-label="Lên đầu trang" class="fixed bottom-6 right-6 z-50 hidden h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition-all duration-300 hover:bg-brand-700 hover:scale-110 focus:outline-none">
+    <svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
+
+  <!-- Nạp JavaScript Module main.js -->
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>
