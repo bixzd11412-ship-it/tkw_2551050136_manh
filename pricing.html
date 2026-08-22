@@ -14,6 +14,23 @@
 
   <!-- Script khôi phục giao diện Dark Mode sớm để tránh nhấp nháy màn hình (FOUC) -->
   <script>
+<<<<<<< HEAD
+    (function(){
+      const saved = localStorage.getItem("theme");
+      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+    })();
+  </script>
+</head>
+<body class="bg-surface text-ink antialiased flex min-h-screen flex-col justify-between">
+  <!-- Sentinel Element cho IntersectionObserver Navbar -->
+  <div id="nav-sentinel"></div>
+
+  <a href="#main" class="sr-only focus:not-sr-only">Bỏ qua đến nội dung chính</a>
+
+  <!-- 1. NAVBAR -->
+  <header id="header" class="border-b border-line bg-surface sticky top-0 z-40 transition-shadow duration-200">
+=======
     if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
       document.documentElement.classList.add('dark');
     } else {
@@ -26,6 +43,7 @@
 
   <!-- 1. NAVBAR (Tái sử dụng Component) -->
   <header class="border-b border-line bg-surface sticky top-0 z-40">
+>>>>>>> origin/feature/buoi-3
     <nav aria-label="Điều hướng chính" class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
       <!-- Logo Thương Hiệu -->
       <a href="index.html" class="flex items-center gap-2.5 font-display text-xl font-bold text-ink transition-opacity hover:opacity-90">
@@ -47,6 +65,19 @@
       </ul>
 
       <div class="flex items-center gap-3">
+<<<<<<< HEAD
+       <!-- Nút Dark Mode sạch 100%, không dính class dark: -->
+<button id="theme-toggle" type="button" class="rounded-lg p-2 text-muted hover:bg-surface-alt transition-colors focus:outline-none" aria-label="Chuyển đổi chế độ sáng/tối">
+  <!-- Icon Mặt trời (Hiển thị khi ở Dark Mode) -->
+  <svg class="theme-icon-sun h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+  </svg>
+  <!-- Icon Mặt trăng (Hiển thị khi ở Light Mode) -->
+  <svg class="theme-icon-moon h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+  </svg>
+</button>
+=======
         <!-- Theme Toggle Dark/Light Button -->
         <button id="theme-toggle" type="button" class="rounded-lg p-2 text-muted hover:bg-surface-alt transition-colors" aria-label="Đổi giao diện sáng/tối">
           <svg class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -56,6 +87,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
+>>>>>>> origin/feature/buoi-3
 
         <a href="pricing.html" class="btn btn-primary">Dùng thử ngay</a>
         <button id="open-menu-btn" type="button" class="rounded-lg p-2 text-muted hover:bg-surface-alt md:hidden" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -82,7 +114,11 @@
           <li><a href="index.html#cach-hoat-dong" class="block py-1 hover:text-brand-600">Cách hoạt động</a></li>
           <li><a href="pricing.html" class="block py-1 text-brand-600 font-bold">Bảng giá</a></li>
           <li><a href="contact.html" class="block py-1 hover:text-brand-600">Liên hệ</a></li>
+<<<<<<< HEAD
+          <li><a href="index.html#faq-section" class="block py-1 hover:text-brand-600">Hỏi đáp</a></li>
+=======
           <li><a href="index.html#faq" class="block py-1 hover:text-brand-600">Hỏi đáp</a></li>
+>>>>>>> origin/feature/buoi-3
         </ul>
       </div>
       <a href="pricing.html" class="btn btn-primary w-full text-center">Dùng thử ngay</a>
@@ -92,7 +128,11 @@
   <main id="main" class="grow">
     <!-- PAGE HEADER -->
     <section class="border-b border-line bg-surface-alt py-12 lg:py-16">
+<<<<<<< HEAD
+      <div class="mx-auto max-w-6xl px-5 text-center" data-reveal>
+=======
       <div class="mx-auto max-w-6xl px-5 text-center">
+>>>>>>> origin/feature/buoi-3
         <p class="eyebrow">Bảng giá minh bạch</p>
         <h1 class="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl lg:text-5xl">
           Đơn giản, linh hoạt & không chi phí ẩn
@@ -100,6 +140,32 @@
         <p class="mt-4 mx-auto max-w-2xl text-base text-muted sm:text-lg">
           Chọn gói dịch vụ phù hợp nhất với nhu cầu build PC cá nhân hoặc kinh doanh của bạn. Hỗ trợ đổi gói hoặc hủy bất kỳ lúc nào.
         </p>
+<<<<<<< HEAD
+
+        <!-- Công tắc Switch Đổi giá Tháng/Năm đã fix lỗi tràn lề -->
+        <div class="flex items-center justify-center gap-4 mt-8">
+          <span class="text-sm font-medium text-ink select-none">Thanh toán tháng</span>
+          
+          <button 
+            id="pricing-toggle" 
+            type="button" 
+            role="switch" 
+            aria-checked="false" 
+            aria-label="Đổi sang thanh toán theo năm để nhận ưu đãi 20%" 
+            class="relative flex h-7 w-12 items-center rounded-full p-1 bg-line transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-600 aria-checked:bg-brand-600"
+          >
+            <span 
+              class="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-md transition-transform duration-200 ease-in-out translate-x-0 aria-checked:translate-x-5"
+              aria-hidden="true"
+            ></span>
+          </button>
+          
+          <span class="text-sm font-medium text-ink select-none">
+            Thanh toán năm <span class="text-xs text-brand-600 font-bold ml-1">(Tiết kiệm 20%)</span>
+          </span>
+        </div>
+=======
+>>>>>>> origin/feature/buoi-3
       </div>
     </section>
 
@@ -109,11 +175,23 @@
       
       <ul class="grid items-stretch gap-8 lg:grid-cols-3">
         <!-- Gói Miễn Phí -->
+<<<<<<< HEAD
+        <li class="rounded-card border border-line bg-surface flex h-full flex-col justify-between p-8" data-reveal>
+          <div>
+            <h3 class="text-xl font-bold text-ink">Cá nhân Miễn phí</h3>
+            <p class="mt-2 text-sm text-muted">Dành cho người dùng thỉnh thoảng tự build 1-2 dàn PC cơ bản.</p>
+            
+            <p class="mt-6 font-display text-4xl font-extrabold text-ink">
+              <span data-price data-monthly="0" data-yearly="0">0 ₫</span> 
+              <span class="text-sm font-normal text-muted" data-price-period>/ vĩnh viễn</span>
+            </p>
+=======
         <li class="card flex h-full flex-col justify-between p-8">
           <div>
             <h3 class="text-xl font-bold text-ink">Cá nhân Miễn phí</h3>
             <p class="mt-2 text-sm text-muted">Dành cho người dùng thỉnh thoảng tự build 1-2 dàn PC cơ bản.</p>
             <p class="mt-6 font-display text-4xl font-extrabold text-ink">0đ <span class="text-sm font-normal text-muted">/ vĩnh viễn</span></p>
+>>>>>>> origin/feature/buoi-3
             
             <hr class="my-6 border-line" />
             
@@ -135,16 +213,32 @@
               </li>
             </ul>
           </div>
+<<<<<<< HEAD
+          <a href="#" class="btn border border-line text-ink hover:bg-surface-alt mt-8 text-center w-full">Dùng miễn phí ngay</a>
+        </li>
+
+        <!-- Gói Pro (Featured) -->
+        <li class="rounded-card relative flex h-full flex-col justify-between p-8 ring-2 ring-brand-600 bg-surface shadow-md" data-reveal>
+=======
           <a href="#" class="btn btn-ghost mt-8 text-center w-full border border-line">Dùng miễn phí ngay</a>
         </li>
 
         <!-- Gói Pro (Featured) -->
         <li class="card relative flex h-full flex-col justify-between p-8 ring-2 ring-brand-600 shadow-md">
+>>>>>>> origin/feature/buoi-3
           <span class="badge absolute -top-3.5 left-6 bg-brand-600 text-white font-semibold">Phổ biến nhất</span>
           <div>
             <h3 class="text-xl font-bold text-ink">Pro Techie</h3>
             <p class="mt-2 text-sm text-muted">Dành cho dân công nghệ, thợ lắp máy chuyên nghiệp.</p>
+<<<<<<< HEAD
+
+            <p class="mt-6 font-display text-4xl font-extrabold text-brand-600">
+              <span data-price data-monthly="49000" data-yearly="470000">49.000 ₫</span> 
+              <span class="text-sm font-normal text-muted" data-price-period>/ tháng</span>
+            </p>
+=======
             <p class="mt-6 font-display text-4xl font-extrabold text-brand-600">49.000đ <span class="text-sm font-normal text-muted">/ tháng</span></p>
+>>>>>>> origin/feature/buoi-3
             
             <hr class="my-6 border-line" />
             
@@ -153,7 +247,11 @@
                 <span class="text-brand-600 font-bold">✓</span> Không giới hạn số lượng cấu hình
               </li>
               <li class="flex items-center gap-2 font-medium text-ink">
+<<<<<<< HEAD
+                <span class="text-brand-600 font-bold">✓</span> Kiểm tra tương thích sâu (Case/Main, RAM)
+=======
                 <span class="text-brand-600 font-bold">✓</span> Kiểm tra tương thích sâu (Kích thước Case/Main, RAM clearance)
+>>>>>>> origin/feature/buoi-3
               </li>
               <li class="flex items-center gap-2 font-medium text-ink">
                 <span class="text-brand-600 font-bold">✓</span> Cảnh báo giảm giá realtime qua Email
@@ -170,11 +268,23 @@
         </li>
 
         <!-- Gói Cửa Hàng -->
+<<<<<<< HEAD
+        <li class="rounded-card border border-line bg-surface flex h-full flex-col justify-between p-8" data-reveal>
+          <div>
+            <h3 class="text-xl font-bold text-ink">Cửa hàng & Doanh nghiệp</h3>
+            <p class="mt-2 text-sm text-muted">Dành cho Đại lý, Showroom kinh doanh linh kiện PC.</p>
+
+            <p class="mt-6 font-display text-4xl font-extrabold text-ink">
+              <span data-price data-monthly="199000" data-yearly="1910000">199.000 ₫</span> 
+              <span class="text-sm font-normal text-muted" data-price-period>/ tháng</span>
+            </p>
+=======
         <li class="card flex h-full flex-col justify-between p-8">
           <div>
             <h3 class="text-xl font-bold text-ink">Cửa hàng & Doanh nghiệp</h3>
             <p class="mt-2 text-sm text-muted">Dành cho Đại lý, Showroom kinh doanh linh kiện PC.</p>
             <p class="mt-6 font-display text-4xl font-extrabold text-ink">199.000đ <span class="text-sm font-normal text-muted">/ tháng</span></p>
+>>>>>>> origin/feature/buoi-3
             
             <hr class="my-6 border-line" />
             
@@ -196,21 +306,36 @@
               </li>
             </ul>
           </div>
+<<<<<<< HEAD
+          <a href="contact.html" class="btn border border-line text-ink hover:bg-surface-alt mt-8 text-center w-full">Liên hệ tư vấn</a>
+=======
           <a href="contact.html" class="btn btn-ghost mt-8 text-center w-full border border-line">Liên hệ tư vấn</a>
+>>>>>>> origin/feature/buoi-3
         </li>
       </ul>
     </section>
 
+<<<<<<< HEAD
+    <!-- 2. BẢNG SO SÁNH TÍNH NĂNG -->
+    <section aria-labelledby="compare-title" class="border-t border-line bg-surface-alt py-16">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl" data-reveal>
+=======
     <!-- 2. BẢNG SO SÁNH TÍNH NĂNG (Xử lý cuộn ngang mobile) -->
     <section aria-labelledby="compare-title" class="border-t border-line bg-surface-alt py-16">
       <div class="mx-auto max-w-6xl px-5">
         <div class="max-w-2xl">
+>>>>>>> origin/feature/buoi-3
           <p class="eyebrow">So sánh chi tiết</p>
           <h2 id="compare-title" class="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">Bảng so sánh tính năng từng gói</h2>
         </div>
 
         <!-- Bảng cuộn ngang trên mobile -->
+<<<<<<< HEAD
+        <div class="mt-8 overflow-x-auto rounded-card border border-line bg-surface shadow-sm" data-reveal>
+=======
         <div class="mt-8 overflow-x-auto rounded-card border border-line bg-surface shadow-sm">
+>>>>>>> origin/feature/buoi-3
           <p class="p-3 text-xs text-muted lg:hidden bg-surface-alt border-b border-line">
             👈 Vuốt ngang để xem hết bảng so sánh.
           </p>
@@ -225,7 +350,10 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-line">
+<<<<<<< HEAD
+=======
               <!-- Nhóm 1: Build & Tương thích -->
+>>>>>>> origin/feature/buoi-3
               <tr class="bg-surface-alt/30 font-semibold text-ink">
                 <td colspan="4" class="p-3 pl-4 text-xs uppercase tracking-wider text-muted">1. Quản lý cấu hình & Tương thích</td>
               </tr>
@@ -254,7 +382,10 @@
                 <td class="p-4 text-center font-bold text-brand-600">✓</td>
               </tr>
 
+<<<<<<< HEAD
+=======
               <!-- Nhóm 2: Giá & Thị trường -->
+>>>>>>> origin/feature/buoi-3
               <tr class="bg-surface-alt/30 font-semibold text-ink">
                 <td colspan="4" class="p-3 pl-4 text-xs uppercase tracking-wider text-muted">2. Dữ liệu Giá & Thông báo</td>
               </tr>
@@ -277,7 +408,10 @@
                 <td class="p-4 text-center font-bold text-brand-600">✓</td>
               </tr>
 
+<<<<<<< HEAD
+=======
               <!-- Nhóm 3: Tích hợp & Xuất dữ liệu -->
+>>>>>>> origin/feature/buoi-3
               <tr class="bg-surface-alt/30 font-semibold text-ink">
                 <td colspan="4" class="p-3 pl-4 text-xs uppercase tracking-wider text-muted">3. Tích hợp & Xuất dữ liệu</td>
               </tr>
@@ -302,13 +436,57 @@
     <!-- 3. CÂU HỎI VỀ THANH TOÁN -->
     <section aria-labelledby="payment-faq-title" class="section">
       <div class="mx-auto max-w-4xl">
+<<<<<<< HEAD
+        <div class="text-center" data-reveal>
+=======
         <div class="text-center">
+>>>>>>> origin/feature/buoi-3
           <p class="eyebrow">Giải đáp thắc mắc</p>
           <h2 id="payment-faq-title" class="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">
             Các câu hỏi thường gặp về thanh toán
           </h2>
         </div>
 
+<<<<<<< HEAD
+        <div id="faq" class="mt-10 flex flex-col gap-4">
+          
+          <div class="faq-item rounded-card border border-line bg-surface p-5" data-reveal>
+            <button type="button" data-faq-trigger aria-expanded="false" class="w-full font-bold text-ink flex justify-between items-center text-left focus:outline-none">
+              <span>Tôi có thể hủy gói Pro bất kỳ lúc nào không?</span>
+              <svg class="h-5 w-5 text-muted transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden mt-3 text-sm text-muted leading-relaxed">
+              Có. Bạn có thể hủy gia hạn gói dịch vụ bất kỳ lúc nào ngay trong phần Cài đặt tài khoản. Sau khi hủy, bạn vẫn sử dụng đầy đủ quyền lợi Pro cho đến hết thời hạn đã thanh toán.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-card border border-line bg-surface p-5" data-reveal>
+            <button type="button" data-faq-trigger aria-expanded="false" class="w-full font-bold text-ink flex justify-between items-center text-left focus:outline-none">
+              <span>PC Builder Pro hỗ trợ những phương thức thanh toán nào?</span>
+              <svg class="h-5 w-5 text-muted transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden mt-3 text-sm text-muted leading-relaxed">
+              Chúng tôi hỗ trợ chuyển khoản qua Mã QR Chuyển nhanh (VietQR), ví điện tử MoMo, ZaloPay và các loại thẻ nội địa / quốc tế (Visa, Mastercard).
+            </div>
+          </div>
+
+          <div class="faq-item rounded-card border border-line bg-surface p-5" data-reveal>
+            <button type="button" data-faq-trigger aria-expanded="false" class="w-full font-bold text-ink flex justify-between items-center text-left focus:outline-none">
+              <span>Gói Cửa hàng nhúng vào website như thế nào?</span>
+              <svg class="h-5 w-5 text-muted transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden mt-3 text-sm text-muted leading-relaxed">
+              Chúng tôi sẽ cung cấp cho bạn một đoạn mã JS/iFrame ngắn để dán vào trang web riêng. Đội ngũ kỹ thuật của PC Builder Pro sẽ hỗ trợ cấu hình mã màu và đồng bộ API bảng giá trực tiếp cho bạn.
+            </div>
+          </div>
+
+=======
         <div class="mt-10 flex flex-col gap-4">
           <details class="rounded-card border border-line bg-surface p-5 cursor-pointer group">
             <summary class="font-bold text-ink list-none flex justify-between items-center select-none">
@@ -339,13 +517,18 @@
               Chúng tôi sẽ cung cấp cho bạn một đoạn mã JS/iFrame ngắn để dán vào trang web riêng. Đội ngũ kỹ thuật của PC Builder Pro sẽ hỗ trợ cấu hình mã màu và đồng bộ API bảng giá trực tiếp cho bạn.
             </p>
           </details>
+>>>>>>> origin/feature/buoi-3
         </div>
       </div>
     </section>
 
     <!-- CTA SECTION -->
     <section class="border-t border-line bg-surface-alt py-12">
+<<<<<<< HEAD
+      <div class="mx-auto max-w-4xl text-center px-5" data-reveal>
+=======
       <div class="mx-auto max-w-4xl text-center px-5">
+>>>>>>> origin/feature/buoi-3
         <h2 class="text-2xl font-bold text-ink sm:text-3xl">Vẫn còn thắc mắc về các gói dịch vụ?</h2>
         <p class="mt-3 text-muted">Đội ngũ của chúng tôi luôn sẵn sàng hỗ trợ bạn chọn giải pháp tốt nhất.</p>
         <div class="mt-6">
@@ -355,7 +538,11 @@
     </section>
   </main>
 
+<<<<<<< HEAD
+  <!-- FOOTER -->
+=======
   <!-- FOOTER (Tái sử dụng Component) -->
+>>>>>>> origin/feature/buoi-3
   <footer class="border-t border-line bg-surface-alt py-12">
     <div class="mx-auto grid max-w-6xl gap-8 px-5 sm:grid-cols-2 lg:grid-cols-4">
       <div>
@@ -393,6 +580,17 @@
     </div>
   </footer>
 
+<<<<<<< HEAD
+  <!-- NÚT LÊN ĐẦU TRANG -->
+  <button id="to-top" type="button" aria-label="Lên đầu trang" class="fixed bottom-6 right-6 z-50 hidden h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition-all duration-300 hover:bg-brand-700 hover:scale-110 focus:outline-none">
+    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
+
+  <!-- Nạp duy nhất JavaScript Module main.js -->
+  <script type="module" src="./src/js/main.js"></script>
+=======
   <!-- Script hoàn chỉnh xử lý Dark Mode & Mobile Menu -->
   <script>
     // 1. Theme Toggle
@@ -430,5 +628,6 @@
       if (e.target === mobileMenu) closeMobileMenu();
     });
   </script>
+>>>>>>> origin/feature/buoi-3
 </body>
 </html>

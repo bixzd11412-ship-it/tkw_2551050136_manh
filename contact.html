@@ -11,12 +11,38 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="./dist/output.css">
+<<<<<<< HEAD
+
+  <!-- SCRIPT CHỐNG FLICKER DARK MODE -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-surface text-ink antialiased min-h-screen flex flex-col justify-between">
+  <!-- Sentinel Element hỗ trợ IntersectionObserver Header -->
+  <div id="nav-sentinel"></div>
+
+  <a href="#main" class="sr-only focus:not-sr-only">Bỏ qua đến nội dung chính</a>
+
+  <!-- 1. NAVBAR -->
+  <header id="header" class="border-b border-line bg-surface sticky top-0 z-40 transition-shadow duration-200">
+=======
 </head>
 <body class="bg-surface text-ink antialiased min-h-screen flex flex-col justify-between">
   <a href="#main" class="sr-only focus:not-sr-only">Bỏ qua đến nội dung chính</a>
 
   <!-- 1. NAVBAR -->
   <header class="border-b border-line bg-surface">
+>>>>>>> origin/feature/buoi-3
     <nav aria-label="Điều hướng chính" class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
       <!-- Logo Thương Hiệu -->
       <a href="index.html" class="flex items-center gap-2.5 font-display text-xl font-bold text-ink transition-opacity hover:opacity-90">
@@ -28,6 +54,31 @@
         <span>PC Builder <span class="text-brand-600">Pro</span></span>
       </a>
       
+<<<<<<< HEAD
+      <!-- Desktop Navigation Menu -->
+      <ul class="hidden items-center gap-6 md:flex">
+        <li><a href="index.html#tinh-nang" class="text-sm font-medium text-muted hover:text-ink">Tính năng</a></li>
+        <li><a href="about.html" class="text-sm font-medium text-muted hover:text-ink">Giới thiệu</a></li>
+        <li><a href="pricing.html" class="text-sm font-medium text-muted hover:text-ink">Bảng giá</a></li>
+        <li><a href="contact.html" class="text-sm font-bold text-brand-600" aria-current="page">Liên hệ</a></li>
+        <li><a href="index.html#faq" class="text-sm font-medium text-muted hover:text-ink">Hỏi đáp</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <!-- Nút Dark Mode sạch 100%, không dính class dark: -->
+<button id="theme-toggle" type="button" class="rounded-lg p-2 text-muted hover:bg-surface-alt transition-colors focus:outline-none" aria-label="Chuyển đổi chế độ sáng/tối">
+  <!-- Icon Mặt trời (Hiển thị khi ở Dark Mode) -->
+  <svg class="theme-icon-sun h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+  </svg>
+  <!-- Icon Mặt trăng (Hiển thị khi ở Light Mode) -->
+  <svg class="theme-icon-moon h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+  </svg>
+</button>
+        <a href="pricing.html" class="btn btn-primary">Dùng thử ngay</a>
+        <button id="open-menu-btn" type="button" class="rounded-lg p-2 text-muted hover:bg-surface-alt md:hidden" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu">
+=======
       <ul class="hidden items-center gap-6 md:flex">
         <li><a href="index.html" class="text-sm font-medium text-muted hover:text-ink">Trang chủ</a></li>
         <li><a href="pricing.html" class="text-sm font-medium text-muted hover:text-ink">Bảng giá</a></li>
@@ -37,6 +88,7 @@
       <div class="flex items-center gap-3">
         <a href="pricing.html" class="btn btn-primary">Dùng thử ngay</a>
         <button type="button" class="rounded-lg p-2 text-muted hover:bg-surface-alt md:hidden" aria-label="Mở menu">
+>>>>>>> origin/feature/buoi-3
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -56,9 +108,17 @@
           </button>
         </div>
         <ul class="flex flex-col gap-4 font-medium text-ink">
+<<<<<<< HEAD
+          <li><a href="index.html#tinh-nang" class="mobile-link block py-1 hover:text-brand-600">Tính năng</a></li>
+          <li><a href="about.html" class="mobile-link block py-1 hover:text-brand-600">Giới thiệu</a></li>
+          <li><a href="pricing.html" class="mobile-link block py-1 hover:text-brand-600">Bảng giá</a></li>
+          <li><a href="contact.html" class="mobile-link block py-1 text-brand-600 font-bold">Liên hệ</a></li>
+          <li><a href="index.html#faq-section" class="mobile-link block py-1 hover:text-brand-600">Hỏi đáp</a></li>
+=======
           <li><a href="index.html" class="mobile-link block py-1 hover:text-brand-600">Trang chủ</a></li>
           <li><a href="pricing.html" class="mobile-link block py-1 hover:text-brand-600">Bảng giá</a></li>
           <li><a href="contact.html" class="mobile-link block py-1 text-brand-600 font-bold">Liên hệ</a></li>
+>>>>>>> origin/feature/buoi-3
         </ul>
       </div>
       <a href="pricing.html" class="btn btn-primary w-full text-center">Dùng thử ngay</a>
@@ -69,16 +129,26 @@
   <main id="main" class="section my-auto">
     <div class="mx-auto max-w-2xl">
       <!-- Tiêu đề trang -->
+<<<<<<< HEAD
+      <div class="mb-8 text-center" data-reveal>
+=======
       <div class="mb-8 text-center">
+>>>>>>> origin/feature/buoi-3
         <p class="eyebrow">Hỗ trợ & Góp ý</p>
         <h1 class="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">Liên hệ với PC Builder Pro</h1>
         <p class="mt-2 text-muted">Hãy để lại thông tin, đội ngũ kỹ thuật sẽ phản hồi bạn trong vòng 24 giờ làm việc.</p>
       </div>
 
       <!-- FORM LIÊN HỆ CHUẨN ACCESSIBILITY -->
+<<<<<<< HEAD
+      <form action="#" method="POST" class="rounded-card border border-line bg-surface p-6 shadow-sm sm:p-8 space-y-6" data-reveal>
+        
+        <!-- Trường 1: Họ và tên -->
+=======
       <form action="#" method="POST" class="rounded-card border border-line bg-surface p-6 shadow-sm sm:p-8 space-y-6">
         
         <!-- Trường 1: Họ và tên (Text) -->
+>>>>>>> origin/feature/buoi-3
         <div>
           <label class="field-label block font-medium mb-1 text-ink" for="ho-ten">
             Họ và tên <span class="text-red-600" aria-hidden="true">*</span>
@@ -94,7 +164,11 @@
           />
         </div>
 
+<<<<<<< HEAD
+        <!-- Trường 2: Số điện thoại -->
+=======
         <!-- Trường 2: Số điện thoại (Tel + pattern + accessibility) -->
+>>>>>>> origin/feature/buoi-3
         <div>
           <label class="field-label block font-medium mb-1 text-ink" for="dien-thoai">
             Số điện thoại <span class="text-red-600" aria-hidden="true">*</span>
@@ -116,7 +190,11 @@
           <p class="field-error text-xs text-red-600 mt-1" id="dien-thoai-error" role="alert"></p>
         </div>
 
+<<<<<<< HEAD
+        <!-- Trường 3: Email -->
+=======
         <!-- Trường 3: Email (Email) -->
+>>>>>>> origin/feature/buoi-3
         <div>
           <label class="field-label block font-medium mb-1 text-ink" for="email-lh">
             Địa chỉ Email <span class="text-red-600" aria-hidden="true">*</span>
@@ -132,7 +210,11 @@
           />
         </div>
 
+<<<<<<< HEAD
+        <!-- Trường 4: Nhu cầu cần tư vấn -->
+=======
         <!-- Trường 4: Nhu cầu cần tư vấn (Select) -->
+>>>>>>> origin/feature/buoi-3
         <div>
           <label class="field-label block font-medium mb-1 text-ink" for="nhu-cau">
             Nhu cầu cần hỗ trợ <span class="text-red-600" aria-hidden="true">*</span>
@@ -151,7 +233,11 @@
           </select>
         </div>
 
+<<<<<<< HEAD
+        <!-- Trường 5: Nội dung -->
+=======
         <!-- Trường 5: Nội dung (Textarea) -->
+>>>>>>> origin/feature/buoi-3
         <div>
           <label class="field-label block font-medium mb-1 text-ink" for="noi-dung">
             Nội dung chi tiết <span class="text-red-600" aria-hidden="true">*</span>
@@ -166,7 +252,11 @@
           ></textarea>
         </div>
 
+<<<<<<< HEAD
+        <!-- Trường 6: Điều khoản -->
+=======
         <!-- Trường 6: Điều khoản (Checkbox) -->
+>>>>>>> origin/feature/buoi-3
         <div class="flex items-start gap-3">
           <input 
             type="checkbox" 
@@ -188,7 +278,11 @@
       </form>
 
       <!-- Phần "Sau khi gửi thì sao?" -->
+<<<<<<< HEAD
+      <div class="mt-8 rounded-card border border-line bg-surface-alt p-5 text-sm" data-reveal>
+=======
       <div class="mt-8 rounded-card border border-line bg-surface-alt p-5 text-sm">
+>>>>>>> origin/feature/buoi-3
         <h3 class="font-bold text-ink">Sau khi gửi thì sao?</h3>
         <p class="mt-1 text-muted">
           Hệ thống sẽ ghi nhận yêu cầu và gửi email xác nhận tự động. Đội ngũ kỹ thuật viên PC Builder Pro sẽ kiểm tra và phản hồi trực tiếp qua SĐT/Email bạn cung cấp.
@@ -223,7 +317,11 @@
         <h3 id="footer-support" class="text-sm font-bold text-ink">Hỗ trợ</h3>
         <ul class="mt-4 flex flex-col gap-2 text-sm text-muted">
           <li><a href="index.html#faq" class="hover:text-ink">Hỏi đáp</a></li>
+<<<<<<< HEAD
+          <li><a href="contact.html" class="hover:text-ink font-medium text-brand-600">Liên hệ</a></li>
+=======
           <li><a href="contact.html" class="hover:text-ink">Liên hệ</a></li>
+>>>>>>> origin/feature/buoi-3
         </ul>
       </nav>
       <div>
@@ -235,5 +333,18 @@
       &copy; 2026 PC Builder Pro. All rights reserved.
     </div>
   </footer>
+<<<<<<< HEAD
+
+  <!-- NÚT LÊN ĐẦU TRANG -->
+  <button id="to-top" type="button" aria-label="Lên đầu trang" class="fixed bottom-6 right-6 z-50 hidden h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition-all duration-300 hover:bg-brand-700 hover:scale-110 focus:outline-none">
+    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
+
+  <!-- Nạp duy nhất JavaScript Module main.js -->
+  <script type="module" src="./src/js/main.js"></script>
+=======
+>>>>>>> origin/feature/buoi-3
 </body>
 </html>
