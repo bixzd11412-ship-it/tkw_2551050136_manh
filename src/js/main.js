@@ -5,6 +5,8 @@ import { initFaq } from "./faq.js";
 import { initPricing } from "./pricing.js";
 import { initSlider } from "./slider.js";
 import { initReveal } from "./reveal.js";
+import { initContactForm } from "./contact.js";
+import { initRecords } from "./records.js";
 
 function runAllModules() {
   initNav();
@@ -15,6 +17,8 @@ function runAllModules() {
   initPricing();
   initSlider();
   initReveal();
+  initContactForm();
+  initRecords();
 }
 
 // Chạy lần đầu khi tải trang

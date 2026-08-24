@@ -15,7 +15,6 @@
   --radius-card: 0.875rem;
 }
 
-/* Đổi token màu nền tối đúng chuẩn #121212 đã đăng ký trong README */
 .dark {
   --color-ink: #F7FAFC;
   --color-muted: #A0AEC0;
@@ -25,7 +24,6 @@
   --color-brand-50: #2C1A12;
 }
 
-/* GOM TẤT CẢ CÁC MẪU LẶP THÀNH COMPONENT */
 @layer components {
   .section { 
     @apply mx-auto w-full max-w-6xl px-5 py-20 lg:py-28; 
@@ -58,6 +56,16 @@
   .badge {
     @apply inline-flex items-center rounded-md px-2.5 py-1 text-xs font-semibold;
   }
+}
+
+/* CSS thuần cho trạng thái báo lỗi aria-invalid (Tránh lỗi biên dịch Tailwind v4) */
+.field-input[aria-invalid="true"] {
+  border-color: #ef4444 !important;
+}
+
+.field-input[aria-invalid="true"]:focus {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2) !important;
 }
 
 /* CSS Slider & Switch */
@@ -112,7 +120,6 @@
   transform: rotate(180deg);
 }
 
-/* Ẩn/hiện icon Theme Toggle bằng Token CSS */
 .theme-icon-sun { 
   display: none !important; 
 }
@@ -127,8 +134,7 @@
   display: none !important; 
 }
 
-/* Đảo màu logo đối tác từ đen sang trắng tự động khi ở Dark Mode */
 .dark section[aria-labelledby="doi-tac-title"] img {
   filter: brightness(0) invert(1) !important;
   opacity: 0.85 !important;
-}
+}npm run 
