@@ -22,7 +22,6 @@
   </script>
 </head>
 <body class="bg-surface text-ink antialiased">
-  <!-- Sentinel Element phục vụ IntersectionObserver cho Header -->
   <div id="nav-sentinel"></div>
 
   <a href="#main" class="sr-only focus:not-sr-only">Bỏ qua đến nội dung chính</a>
@@ -45,6 +44,7 @@
         <li><a href="index.html#bo-suu-tap" class="text-sm font-medium text-muted hover:text-ink">Mẫu PC</a></li>
         <li><a href="about.html" class="text-sm font-medium text-muted hover:text-ink">Giới thiệu</a></li>
         <li><a href="pricing.html" class="text-sm font-bold text-brand-600" aria-current="page">Bảng giá</a></li>
+        <li><a href="records.html" class="text-sm font-medium text-muted hover:text-ink">Dữ liệu</a></li>
         <li><a href="contact.html" class="text-sm font-medium text-muted hover:text-ink">Liên hệ</a></li>
         <li><a href="index.html#faq" class="text-sm font-medium text-muted hover:text-ink">Hỏi đáp</a></li>
       </ul>
@@ -84,6 +84,7 @@
           <li><a href="index.html#bo-suu-tap" class="mobile-link block py-1 hover:text-brand-600">Mẫu PC</a></li>
           <li><a href="about.html" class="mobile-link block py-1 hover:text-brand-600">Giới thiệu</a></li>
           <li><a href="pricing.html" class="mobile-link block py-1 text-brand-600 font-bold">Bảng giá</a></li>
+          <li><a href="records.html" class="mobile-link block py-1 hover:text-brand-600">Dữ liệu</a></li>
           <li><a href="contact.html" class="mobile-link block py-1 hover:text-brand-600">Liên hệ</a></li>
           <li><a href="index.html#faq" class="mobile-link block py-1 hover:text-brand-600">Hỏi đáp</a></li>
         </ul>
@@ -111,7 +112,10 @@
             aria-label="Đổi sang thanh toán theo năm để nhận ưu đãi 20%" 
             class="relative flex h-7 w-12 items-center rounded-full p-1 bg-line transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-600 aria-checked:bg-brand-600"
           >
-            <span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-md transition-transform duration-200 ease-in-out" aria-hidden="true"></span>
+            <span 
+              class="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-md transition-transform duration-200 ease-in-out" 
+              aria-hidden="true"
+            ></span>
           </button>
           
           <span class="text-sm font-medium text-ink select-none">
@@ -125,7 +129,7 @@
           <div class="flex flex-col gap-4">
             <h2 class="text-xl font-bold text-ink">Miễn phí</h2>
             <p class="font-display text-3xl font-extrabold text-ink">
-              <span data-price data-monthly="0" data-yearly="0">0 ₫</span> 
+              <span data-price data-monthly="0" data-yearly="0">0 đ</span> 
               <span class="text-sm font-normal text-muted" data-price-period>/ vĩnh viễn</span>
             </p>
             <ul class="flex flex-col gap-3 text-sm text-muted">
@@ -142,7 +146,7 @@
           <div class="flex flex-col gap-4">
             <h2 class="text-xl font-bold text-ink">Pro Techie</h2>
             <p class="font-display text-3xl font-extrabold text-brand-600">
-              <span data-price data-monthly="49000" data-yearly="470000">49.000 ₫</span> 
+              <span data-price data-monthly="49000" data-yearly="470000">49.000 đ</span> 
               <span class="text-sm font-normal text-muted" data-price-period>/ tháng</span>
             </p>
             <ul class="flex flex-col gap-3 text-sm text-muted">
@@ -159,7 +163,7 @@
           <div class="flex flex-col gap-4">
             <h2 class="text-xl font-bold text-ink">Cửa hàng</h2>
             <p class="font-display text-3xl font-extrabold text-ink">
-              <span data-price data-monthly="199000" data-yearly="1910000">199.000 ₫</span> 
+              <span data-price data-monthly="199000" data-yearly="1910000">199.000 đ</span> 
               <span class="text-sm font-normal text-muted" data-price-period>/ tháng</span>
             </p>
             <ul class="flex flex-col gap-3 text-sm text-muted">
@@ -215,7 +219,6 @@
     </div>
   </footer>
 
-  <!-- NÚT LÊN ĐẦU TRANG -->
   <button id="to-top" type="button" aria-label="Lên đầu trang" class="fixed bottom-6 right-6 z-50 hidden h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition-all duration-300 hover:bg-brand-700 hover:scale-110 focus:outline-none">
     <svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />

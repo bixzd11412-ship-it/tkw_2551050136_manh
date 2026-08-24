@@ -1,0 +1,19 @@
+# Thư mục lưu các thư viện Node.js (cực kỳ nặng, không cần đẩy lên Git)
+node_modules/
+
+# Các file log hệ thống & bộ nhớ tạm
+*.log
+.DS_Store
+Thumbs.db
+
+# Thư mục ẩn của VS Code / Editor
+.vscode/
+.idea/
+
+# File lưu biến môi trường nhạy cảm (nếu có)
+.env
+.env.local
+
+# File build tạm (nếu bạn biên dịch CSS/JS ra thư mục tạm)
+.cache/
+.parcel-cache/

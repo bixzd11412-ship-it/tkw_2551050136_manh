@@ -45,6 +45,7 @@
         <li><a href="index.html#bo-suu-tap" class="text-sm font-medium text-muted hover:text-ink">Mẫu PC</a></li>
         <li><a href="about.html" class="text-sm font-medium text-muted hover:text-ink">Giới thiệu</a></li>
         <li><a href="pricing.html" class="text-sm font-medium text-muted hover:text-ink">Bảng giá</a></li>
+        <li><a href="records.html" class="text-sm font-medium text-muted hover:text-ink">Dữ liệu</a></li>
         <li><a href="contact.html" class="text-sm font-bold text-brand-600" aria-current="page">Liên hệ</a></li>
         <li><a href="index.html#faq" class="text-sm font-medium text-muted hover:text-ink">Hỏi đáp</a></li>
       </ul>
@@ -84,6 +85,7 @@
           <li><a href="index.html#bo-suu-tap" class="mobile-link block py-1 hover:text-brand-600">Mẫu PC</a></li>
           <li><a href="about.html" class="mobile-link block py-1 hover:text-brand-600">Giới thiệu</a></li>
           <li><a href="pricing.html" class="mobile-link block py-1 hover:text-brand-600">Bảng giá</a></li>
+          <li><a href="records.html" class="mobile-link block py-1 hover:text-brand-600">Dữ liệu</a></li>
           <li><a href="contact.html" class="mobile-link block py-1 text-brand-600 font-bold">Liên hệ</a></li>
           <li><a href="index.html#faq" class="mobile-link block py-1 hover:text-brand-600">Hỏi đáp</a></li>
         </ul>
@@ -129,21 +131,24 @@
         </div>
       </div>
 
-      <!-- FORM LIÊN HỆ -->
-      <form class="rounded-card border border-line bg-surface p-6 sm:p-8 flex flex-col gap-4 shadow-sm" data-reveal>
+      <!-- FORM LIÊN HỆ CÓ VALIDATE NHIỆM VỤ 3 -->
+      <form id="contact-form" novalidate class="rounded-card border border-line bg-surface p-6 sm:p-8 flex flex-col gap-4 shadow-sm" data-reveal>
         <div class="flex flex-col gap-1.5">
           <label for="name" class="text-sm font-semibold text-ink">Họ và tên</label>
-          <input type="text" id="name" required placeholder="Nguyễn Văn A" class="field-input border border-line rounded-lg p-2.5 bg-surface text-ink">
+          <input type="text" id="name" required placeholder="Nguyễn Văn A" class="field-input">
+          <p class="error-msg text-xs text-red-500 hidden" aria-live="polite"></p>
         </div>
 
         <div class="flex flex-col gap-1.5">
           <label for="email" class="text-sm font-semibold text-ink">Địa chỉ Email</label>
-          <input type="email" id="email" required placeholder="name@example.com" class="field-input border border-line rounded-lg p-2.5 bg-surface text-ink">
+          <input type="email" id="email" required placeholder="name@example.com" class="field-input">
+          <p class="error-msg text-xs text-red-500 hidden" aria-live="polite"></p>
         </div>
 
         <div class="flex flex-col gap-1.5">
           <label for="message" class="text-sm font-semibold text-ink">Nội dung câu hỏi</label>
-          <textarea id="message" rows="4" required placeholder="Cần tư vấn chọn cấu hình hoặc giải đáp thắc mắc..." class="field-input border border-line rounded-lg p-2.5 bg-surface text-ink"></textarea>
+          <textarea id="message" rows="4" required placeholder="Cần tư vấn chọn cấu hình hoặc giải đáp thắc mắc..." class="field-input"></textarea>
+          <p class="error-msg text-xs text-red-500 hidden" aria-live="polite"></p>
         </div>
 
         <button type="submit" class="btn btn-primary w-full mt-2">Gửi tin nhắn</button>
